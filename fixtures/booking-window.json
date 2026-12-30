@@ -1,0 +1,710 @@
+{
+ "bookingWindows": [
+  {
+   "reservationSubType": "Home Access",
+   "displayTitle": "Use My Home Access at Orange Lake Resort",
+   "homeAccessReservationOptions": [
+    {
+     "displayTitle": "Home Access",
+     "startDate": {
+      "year": 2028,
+      "month": 1,
+      "day": 29
+     },
+     "endDate": {
+      "year": 2029,
+      "month": 12,
+      "day": 29
+     },
+     "reservationType": "GlobalAccs",
+     "reservationSubType": "Home Access",
+     "bookingRange": [
+      {
+       "maximumStay": 7,
+       "checkoutIncrement": 1,
+       "endDate": {
+        "year": 2028,
+        "month": 7,
+        "day": 1
+       },
+       "startDate": {
+        "year": 2028,
+        "month": 6,
+        "day": 24
+       },
+       "minimumStay": 7
+      },
+      {
+       "maximumStay": 7,
+       "checkoutIncrement": 1,
+       "endDate": {
+        "year": 2029,
+        "month": 6,
+        "day": 30
+       },
+       "startDate": {
+        "year": 2029,
+        "month": 6,
+        "day": 23
+       },
+       "minimumStay": 7
+      }
+     ],
+     "resorts": [
+      {
+       "title": "/explore-resorts/orange-lake-resort | Consumer | Orange Lake Resort (OLR)",
+       "displayTitle": "Orange Lake Resort",
+       "resortSlugs": "orange-lake-resort",
+       "subResorts": [
+        "East Village",
+        "North Village",
+        "River Island",
+        "West Village"
+       ],
+       "destination": {
+        "displayTitle": "Orlando, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "reservationSubType": "Use Club Points",
+   "displayTitle": "Use Club Points",
+   "clubReservationOptions": [
+    {
+     "displayTitle": "Use Club Points",
+     "startDate": {
+      "year": 2026,
+      "month": 12,
+      "day": 29
+     },
+     "endDate": {
+      "year": 2027,
+      "month": 10,
+      "day": 28
+     },
+     "reservationType": "GlobalAccs",
+     "reservationSubType": "Open Access",
+     "bookingRange": [
+      {
+       "maximumStay": 90,
+       "checkoutIncrement": 1,
+       "endDate": {
+        "year": 2027,
+        "month": 10,
+        "day": 28
+       },
+       "startDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 29
+       },
+       "minimumStay": 2
+      }
+     ],
+     "resorts": [
+      {
+       "title": "/explore-resorts/panama-city-beach | Consumer | Panama City Beach Resort (PCB)",
+       "displayTitle": "Panama City Beach Resort",
+       "resortSlugs": "panama-city-beach",
+       "destination": {
+        "displayTitle": "Panama City Beach, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/smoky-mountain-resort | Consumer | Smoky Mountain Resort (SMR)",
+       "displayTitle": "Smoky Mountain Resort",
+       "resortSlugs": "smoky-mountain-resort",
+       "destination": {
+        "displayTitle": "Gatlinburg, Tennessee",
+        "region": {
+         "displayTitle": "Tennessee"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/cape-canaveral-resort | Consumer | Cape Canaveral Resort (CCR)",
+       "displayTitle": "Cape Canaveral Beach Resort",
+       "resortSlugs": "cape-canaveral-resort",
+       "destination": {
+        "displayTitle": "Cape Canaveral, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/scottsdale-resort | Consumer | Scottsdale Resort (SDR)",
+       "displayTitle": "Scottsdale Resort",
+       "resortSlugs": "scottsdale-resort",
+       "destination": {
+        "displayTitle": "Scottsdale, Arizona",
+        "region": {
+         "displayTitle": "Arizona"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-cancun-resort | The Royal Cancun",
+       "displayTitle": "The Royal Cancun by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-cancun-resort",
+       "destination": {
+        "displayTitle": "Cancun, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/orange-lake-resort | Consumer | Orange Lake Resort (OLR)",
+       "displayTitle": "Orange Lake Resort",
+       "resortSlugs": "orange-lake-resort",
+       "subResorts": [
+        "East Village",
+        "North Village",
+        "River Island",
+        "West Village"
+       ],
+       "destination": {
+        "displayTitle": "Orlando, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/williamsburg-resort | Consumer | Williamsburg Resort (WBR)",
+       "displayTitle": "Williamsburg Resort",
+       "resortSlugs": "williamsburg-resort",
+       "destination": {
+        "displayTitle": "Williamsburg, Virginia",
+        "region": {
+         "displayTitle": "Virginia"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/new-orleans-resort | Consumer | New Orleans Resort (NOR)",
+       "displayTitle": "New Orleans Resort",
+       "resortSlugs": "new-orleans-resort",
+       "destination": {
+        "displayTitle": "New Orleans, Louisiana",
+        "region": {
+         "displayTitle": "Louisiana"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/david-walleys-resort | Consumer | David Walley's Resort (DWR)",
+       "displayTitle": "David Walley's Resort",
+       "resortSlugs": "david-walleys-resort",
+       "destination": {
+        "displayTitle": "Genoa, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/oak-n-spruce | Consumer | Oak n’ Spruce Resort in the Berkshires (OAS)",
+       "displayTitle": "Oak n’ Spruce Resort in the Berkshires",
+       "resortSlugs": "oak-n-spruce",
+       "destination": {
+        "displayTitle": "South Lee, Massachusetts",
+        "region": {
+         "displayTitle": "Massachusetts"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/mount-ascutney-resort | Consumer | Mount Ascutney Resort (ASC)",
+       "displayTitle": "Mount Ascutney Resort",
+       "resortSlugs": "mount-ascutney-resort",
+       "destination": {
+        "displayTitle": "Brownsville, Vermont",
+        "region": {
+         "displayTitle": "Vermont"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/galveston-seaside-resort | Consumer | Galveston Seaside Resort (SSR)",
+       "displayTitle": "Galveston Seaside Resort",
+       "resortSlugs": "galveston-seaside-resort",
+       "destination": {
+        "displayTitle": "Galveston, Texas",
+        "region": {
+         "displayTitle": "Texas"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/holiday-hills-resort | Consumer | Holiday Hills Resort at Branson (HHR)",
+       "displayTitle": "Holiday Hills Resort at Branson",
+       "resortSlugs": "holiday-hills-resort",
+       "destination": {
+        "displayTitle": "Branson, Missouri",
+        "region": {
+         "displayTitle": "Missouri"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/myrtle-beach-oceanfront-resort | Consumer | Myrtle Beach Oceanfront Resort (MBOF)",
+       "displayTitle": "Myrtle Beach Oceanfront Resort",
+       "resortSlugs": "myrtle-beach-oceanfront-resort",
+       "destination": {
+        "displayTitle": "Myrtle Beach, South Carolina",
+        "region": {
+         "displayTitle": "South Carolina"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/sunset-cove | Consumer | Sunset Cove Resort (SCR)",
+       "displayTitle": "Sunset Cove Resort",
+       "resortSlugs": "sunset-cove",
+       "destination": {
+        "displayTitle": "Marco Island, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/tahoe-ridge-resort | Consumer | Tahoe Ridge Resort (TRR)",
+       "displayTitle": "Tahoe Ridge Resort",
+       "resortSlugs": "tahoe-ridge-resort",
+       "subResorts": [
+        "Cascade",
+        "Naegle",
+        "Plaza",
+        "Ridge Crest",
+        "Ridge Pointe",
+        "Ridge View",
+        "Terrace",
+        "Tower"
+       ],
+       "destination": {
+        "displayTitle": "Stateline, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/south-beach-resort | Consumer | South Beach Resort (SBR)",
+       "displayTitle": "South Beach Resort",
+       "resortSlugs": "south-beach-resort",
+       "destination": {
+        "displayTitle": "Myrtle Beach, South Carolina",
+        "region": {
+         "displayTitle": "South Carolina"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/lake-geneva | Consumer | Lake Geneva Resort (GEN)",
+       "displayTitle": "Lake Geneva Resort",
+       "resortSlugs": "lake-geneva",
+       "destination": {
+        "displayTitle": "Lake Geneva, Wisconsin",
+        "region": {
+         "displayTitle": "Wisconsin"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/desert-club | Consumer | Desert Club Resort (DCR)",
+       "displayTitle": "Desert Club Resort",
+       "resortSlugs": "desert-club",
+       "destination": {
+        "displayTitle": "Las Vegas, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/galveston-beach-resort | Consumer | Galveston Beach Resort (GBR)",
+       "displayTitle": "Galveston Beach Resort",
+       "resortSlugs": "galveston-beach-resort",
+       "destination": {
+        "displayTitle": "Galveston, Texas",
+        "region": {
+         "displayTitle": "Texas"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-sands-resort | The Royal Sands",
+       "displayTitle": "The Royal Sands by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-sands-resort",
+       "destination": {
+        "displayTitle": "Cancun, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-haciendas-resort | The Royal Haciendas",
+       "displayTitle": "The Royal Haciendas by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-haciendas-resort",
+       "destination": {
+        "displayTitle": "Playa del Carmen, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/orlando-breeze | Consumer | Orlando Breeze Resort (OBR)",
+       "displayTitle": "Orlando Breeze Resort",
+       "resortSlugs": "orlando-breeze",
+       "destination": {
+        "displayTitle": "Orlando, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/grand-residences-resort | Grand Residences by Royal Resorts",
+       "displayTitle": "Grand Residences by Royal Resorts®",
+       "resortSlugs": "grand-residences-resort",
+       "destination": {
+        "displayTitle": "Puerto Morelos, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "displayTitle": "Use Club Points",
+     "startDate": {
+      "year": 2027,
+      "month": 10,
+      "day": 29
+     },
+     "endDate": {
+      "year": 2028,
+      "month": 12,
+      "day": 29
+     },
+     "reservationType": "GlobalAccs",
+     "reservationSubType": "Resort Access",
+     "bookingRange": [
+      {
+       "maximumStay": 90,
+       "checkoutIncrement": 7,
+       "endDate": {
+        "year": 2028,
+        "month": 12,
+        "day": 29
+       },
+       "startDate": {
+        "year": 2027,
+        "month": 10,
+        "day": 29
+       },
+       "minimumStay": 7
+      }
+     ],
+     "resorts": [
+      {
+       "title": "/explore-resorts/panama-city-beach | Consumer | Panama City Beach Resort (PCB)",
+       "displayTitle": "Panama City Beach Resort",
+       "resortSlugs": "panama-city-beach",
+       "destination": {
+        "displayTitle": "Panama City Beach, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/smoky-mountain-resort | Consumer | Smoky Mountain Resort (SMR)",
+       "displayTitle": "Smoky Mountain Resort",
+       "resortSlugs": "smoky-mountain-resort",
+       "destination": {
+        "displayTitle": "Gatlinburg, Tennessee",
+        "region": {
+         "displayTitle": "Tennessee"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/cape-canaveral-resort | Consumer | Cape Canaveral Resort (CCR)",
+       "displayTitle": "Cape Canaveral Beach Resort",
+       "resortSlugs": "cape-canaveral-resort",
+       "destination": {
+        "displayTitle": "Cape Canaveral, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/scottsdale-resort | Consumer | Scottsdale Resort (SDR)",
+       "displayTitle": "Scottsdale Resort",
+       "resortSlugs": "scottsdale-resort",
+       "destination": {
+        "displayTitle": "Scottsdale, Arizona",
+        "region": {
+         "displayTitle": "Arizona"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-cancun-resort | The Royal Cancun",
+       "displayTitle": "The Royal Cancun by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-cancun-resort",
+       "destination": {
+        "displayTitle": "Cancun, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/orange-lake-resort | Consumer | Orange Lake Resort (OLR)",
+       "displayTitle": "Orange Lake Resort",
+       "resortSlugs": "orange-lake-resort",
+       "subResorts": [
+        "East Village",
+        "North Village",
+        "River Island",
+        "West Village"
+       ],
+       "destination": {
+        "displayTitle": "Orlando, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/williamsburg-resort | Consumer | Williamsburg Resort (WBR)",
+       "displayTitle": "Williamsburg Resort",
+       "resortSlugs": "williamsburg-resort",
+       "destination": {
+        "displayTitle": "Williamsburg, Virginia",
+        "region": {
+         "displayTitle": "Virginia"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/new-orleans-resort | Consumer | New Orleans Resort (NOR)",
+       "displayTitle": "New Orleans Resort",
+       "resortSlugs": "new-orleans-resort",
+       "destination": {
+        "displayTitle": "New Orleans, Louisiana",
+        "region": {
+         "displayTitle": "Louisiana"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/david-walleys-resort | Consumer | David Walley's Resort (DWR)",
+       "displayTitle": "David Walley's Resort",
+       "resortSlugs": "david-walleys-resort",
+       "destination": {
+        "displayTitle": "Genoa, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/oak-n-spruce | Consumer | Oak n’ Spruce Resort in the Berkshires (OAS)",
+       "displayTitle": "Oak n’ Spruce Resort in the Berkshires",
+       "resortSlugs": "oak-n-spruce",
+       "destination": {
+        "displayTitle": "South Lee, Massachusetts",
+        "region": {
+         "displayTitle": "Massachusetts"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/mount-ascutney-resort | Consumer | Mount Ascutney Resort (ASC)",
+       "displayTitle": "Mount Ascutney Resort",
+       "resortSlugs": "mount-ascutney-resort",
+       "destination": {
+        "displayTitle": "Brownsville, Vermont",
+        "region": {
+         "displayTitle": "Vermont"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/galveston-seaside-resort | Consumer | Galveston Seaside Resort (SSR)",
+       "displayTitle": "Galveston Seaside Resort",
+       "resortSlugs": "galveston-seaside-resort",
+       "destination": {
+        "displayTitle": "Galveston, Texas",
+        "region": {
+         "displayTitle": "Texas"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/holiday-hills-resort | Consumer | Holiday Hills Resort at Branson (HHR)",
+       "displayTitle": "Holiday Hills Resort at Branson",
+       "resortSlugs": "holiday-hills-resort",
+       "destination": {
+        "displayTitle": "Branson, Missouri",
+        "region": {
+         "displayTitle": "Missouri"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/myrtle-beach-oceanfront-resort | Consumer | Myrtle Beach Oceanfront Resort (MBOF)",
+       "displayTitle": "Myrtle Beach Oceanfront Resort",
+       "resortSlugs": "myrtle-beach-oceanfront-resort",
+       "destination": {
+        "displayTitle": "Myrtle Beach, South Carolina",
+        "region": {
+         "displayTitle": "South Carolina"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/sunset-cove | Consumer | Sunset Cove Resort (SCR)",
+       "displayTitle": "Sunset Cove Resort",
+       "resortSlugs": "sunset-cove",
+       "destination": {
+        "displayTitle": "Marco Island, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/tahoe-ridge-resort | Consumer | Tahoe Ridge Resort (TRR)",
+       "displayTitle": "Tahoe Ridge Resort",
+       "resortSlugs": "tahoe-ridge-resort",
+       "subResorts": [
+        "Cascade",
+        "Naegle",
+        "Plaza",
+        "Ridge Crest",
+        "Ridge Pointe",
+        "Ridge View",
+        "Terrace",
+        "Tower"
+       ],
+       "destination": {
+        "displayTitle": "Stateline, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/south-beach-resort | Consumer | South Beach Resort (SBR)",
+       "displayTitle": "South Beach Resort",
+       "resortSlugs": "south-beach-resort",
+       "destination": {
+        "displayTitle": "Myrtle Beach, South Carolina",
+        "region": {
+         "displayTitle": "South Carolina"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/lake-geneva | Consumer | Lake Geneva Resort (GEN)",
+       "displayTitle": "Lake Geneva Resort",
+       "resortSlugs": "lake-geneva",
+       "destination": {
+        "displayTitle": "Lake Geneva, Wisconsin",
+        "region": {
+         "displayTitle": "Wisconsin"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/desert-club | Consumer | Desert Club Resort (DCR)",
+       "displayTitle": "Desert Club Resort",
+       "resortSlugs": "desert-club",
+       "destination": {
+        "displayTitle": "Las Vegas, Nevada",
+        "region": {
+         "displayTitle": "Nevada"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/galveston-beach-resort | Consumer | Galveston Beach Resort (GBR)",
+       "displayTitle": "Galveston Beach Resort",
+       "resortSlugs": "galveston-beach-resort",
+       "destination": {
+        "displayTitle": "Galveston, Texas",
+        "region": {
+         "displayTitle": "Texas"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-sands-resort | The Royal Sands",
+       "displayTitle": "The Royal Sands by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-sands-resort",
+       "destination": {
+        "displayTitle": "Cancun, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/royal-haciendas-resort | The Royal Haciendas",
+       "displayTitle": "The Royal Haciendas by Holiday Inn Club Vacations®",
+       "resortSlugs": "royal-haciendas-resort",
+       "destination": {
+        "displayTitle": "Playa del Carmen, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/orlando-breeze | Consumer | Orlando Breeze Resort (OBR)",
+       "displayTitle": "Orlando Breeze Resort",
+       "resortSlugs": "orlando-breeze",
+       "destination": {
+        "displayTitle": "Orlando, Florida",
+        "region": {
+         "displayTitle": "Florida"
+        }
+       }
+      },
+      {
+       "title": "/explore-resorts/grand-residences-resort | Grand Residences by Royal Resorts",
+       "displayTitle": "Grand Residences by Royal Resorts®",
+       "resortSlugs": "grand-residences-resort",
+       "destination": {
+        "displayTitle": "Puerto Morelos, Mexico",
+        "region": {
+         "displayTitle": "Mexico"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

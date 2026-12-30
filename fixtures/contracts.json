@@ -1,0 +1,32 @@
+{
+ "bookingAccountOptions": [
+  {
+   "accountType": "club",
+   "membershipTier": {
+    "tswTierType": "Example Tier",
+    "displayTierTextOverride": "Example Tier",
+    "unlimitedClubUpgrades": false
+   },
+   "clubBenefits": [
+    {
+     "usageYear": 2025,
+     "allocatedCompStays": 1,
+     "allocatedCompNights": 1,
+     "allocatedUpgrades": 1,
+     "usedCompStays": 0,
+     "usedCompNights": 0,
+     "usedUpgrades": 1
+    },
+    {
+     "usageYear": 2026,
+     "allocatedCompStays": 1,
+     "allocatedCompNights": 1,
+     "allocatedUpgrades": 1,
+     "usedCompStays": 0,
+     "usedCompNights": 0,
+     "usedUpgrades": 0
+    }
+   ]
+  }
+ ]
+}

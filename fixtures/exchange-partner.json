@@ -1,0 +1,37 @@
+{
+ "exchangeAndPartnerAccounts": [
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "RCI"
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "II"
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "IHG",
+   "tierLevel": ""
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "IHG",
+   "tierLevel": ""
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "IHG",
+   "tierLevel": ""
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "IHG",
+   "tierLevel": ""
+  },
+  {
+   "accountNumber": "ID-PLACEHOLDER",
+   "accountType": "IHG",
+   "tierLevel": ""
+  }
+ ]
+}

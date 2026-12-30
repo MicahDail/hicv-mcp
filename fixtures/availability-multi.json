@@ -1,0 +1,724 @@
+{
+ "availableDates": [
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 1
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 4
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 2
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 5
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "North Village",
+      "East Village",
+      "River Island",
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 3
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 6
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "East Village",
+      "North Village",
+      "River Island",
+      "West Village"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 4
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 7
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "East Village",
+      "North Village",
+      "River Island",
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 5
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 8
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "East Village",
+      "North Village",
+      "River Island",
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 6
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 9
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "East Village",
+      "North Village",
+      "River Island",
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 7
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 10
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "East Village",
+      "North Village",
+      "River Island",
+      "West Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 8
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 11
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 9
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 12
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "River Island",
+      "East Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 10
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 13
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 11
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 14
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 12
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 15
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "River Island",
+      "East Village",
+      "North Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 13
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 16
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 14
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 17
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 15
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 18
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "East Village",
+      "North Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 16
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 19
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 17
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 20
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 18
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 21
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "River Island",
+      "East Village"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 19
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 22
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 20
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 23
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 21
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 24
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 22
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 25
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 23
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 26
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 24
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 27
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 25
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 28
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 26
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 29
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "River Island",
+      "East Village"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 27
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 30
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 28
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 5,
+    "day": 1
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "River Island",
+      "East Village"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 29
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 5,
+    "day": 2
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "River Island",
+      "East Village"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  },
+  {
+   "startDate": {
+    "year": 2027,
+    "month": 4,
+    "day": 30
+   },
+   "endDate": {
+    "year": 2027,
+    "month": 5,
+    "day": 3
+   },
+   "sites": [
+    {
+     "slug": "orange-lake-resort",
+     "subResorts": [
+      "West Village",
+      "North Village",
+      "East Village",
+      "River Island"
+     ]
+    },
+    {
+     "slug": "smoky-mountain-resort"
+    }
+   ]
+  }
+ ]
+}

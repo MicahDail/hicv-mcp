@@ -1,0 +1,8 @@
+{
+ "delinquency": [
+  {
+   "accountId": 1001,
+   "isDelinquent": false
+  }
+ ]
+}

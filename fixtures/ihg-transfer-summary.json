@@ -1,0 +1,24 @@
+{
+ "ihgTransferPointSummaries": {
+  "pointsEligibleToTransfer": 100,
+  "minPointsToTransfer": 5,
+  "pointsAvailableToBorrow": 100,
+  "isDelinquent": false,
+  "userInfo": [
+   {
+    "firstName": "Test",
+    "lastName": "Owner",
+    "ihgTier": "EXAMPLE",
+    "ihgMembershipId": "ID-PLACEHOLDER",
+    "ihgMemberSince": "2020-01-01"
+   },
+   {
+    "firstName": "Test",
+    "lastName": "Owner",
+    "ihgTier": "EXAMPLE",
+    "ihgMembershipId": "ID-PLACEHOLDER",
+    "ihgMemberSince": "2020-01-01"
+   }
+  ]
+ }
+}

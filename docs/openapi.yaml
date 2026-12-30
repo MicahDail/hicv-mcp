@@ -1,0 +1,1378 @@
+openapi: 3.0.3
+info:
+  title: Holiday Inn Club Vacations owner portal private API (unofficial)
+  version: 0.1.0
+  description: "Unofficial description of the private endpoints used by the holidayinnclub.com owner portal, mapped offline\
+    \ from one captured browser session. Not published or supported by HICV. Authentication is Okta (Sign-In Widget, /api/v1/authn,\
+    \ OIDC implicit flow) and the resulting access token is carried in the first-party cookie `okta-user` as URL-encoded JSON.\
+    \ Each operation is marked x-status: observed, inferred or needs-live-check. All examples use placeholders only.\n\nLive\
+    \ verification (2026-12-29, Node fetch, ordinary browser-like headers, no bot-protection bypass):\n- Headless login works:\
+    \ /api/v1/authn SUCCESS, then /authorize returns the access token. The token in\n  the authorize HTML is JavaScript-escaped\
+    \ (e.g. \\x2D for '-'); unescape before use.\n\n- The okta-user cookie alone (no other cookies) authenticates /api/* data\
+    \ endpoints and pages.\n  Bearer alone works for /api/user-profile only. x-client-url is not required.\n\n- Invalid token:\
+    \ 401 JSON on /api/*, 307 to /login on HTML pages. The cookie's accessTokenExpiresAt\n  is not what the portal checks;\
+    \ a past value with a valid token still returned 200.\n\n- Okta sets a sid cookie at login; /authorize with prompt=none\
+    \ and the Okta cookies (no sessionToken)\n  returned a new token (silent renewal possible; not used by hicv-mcp).\n\n\
+    - curl gets Akamai 403 Access Denied on /login; Node fetch gets 200.\n- Server-rendered HTML (/account, /account/booking)\
+    \ carries the same data as /_next/data/<buildId>/*.json.\nx-verified-live: true on an operation means it was called successfully\
+    \ from the headless Node client.\n"
+servers:
+- url: https://www.holidayinnclub.com
+  description: Owner portal and its /api routes
+- url: https://orangelake.okta.com
+  description: Okta org used for owner login
+components:
+  securitySchemes:
+    oktaUserCookie:
+      type: apiKey
+      in: cookie
+      name: okta-user
+      description: 'URL-encoded JSON {token: <Okta access token JWT, 1 hour lifetime>, accessTokenExpiresAt: <unix seconds>,
+        isAccountConnected: <bool>, profile: {...}}. Verified live: no other cookies are needed.
+
+        '
+  parameters:
+    clientUrl:
+      name: x-client-url
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Current portal page URL; sent by the web app on every /api call. Whether required is unknown.
+    nextData:
+      name: x-nextjs-data
+      in: header
+      required: false
+      schema:
+        type: string
+        example: '1'
+    buildId:
+      name: buildId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Next.js build id; changes on each site deploy.
+  schemas:
+    YMD:
+      type: object
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+        day:
+          type: integer
+    DateTimeParts:
+      allOf:
+      - $ref: '#/components/schemas/YMD'
+      - type: object
+        properties:
+          hours:
+            type: integer
+          minutes:
+            type: integer
+          seconds:
+            type: integer
+          milliseconds:
+            type: integer
+    Site:
+      type: object
+      properties:
+        slug:
+          type: string
+          example: <resort-slug>
+        subResorts:
+          type: array
+          items:
+            type: string
+            example: <village>
+    UsageYear:
+      type: object
+      properties:
+        usageYearID:
+          type: integer
+        soldInventoryID:
+          type: integer
+        usageYear:
+          type: integer
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        pointsAllocated:
+          type: integer
+        pointsRemaining:
+          type: integer
+        daysAllocated:
+          type: integer
+        daysRemaining:
+          type: integer
+        usageType:
+          type: string
+          example: Regular
+          description: Regular, Bonus Points SB1, Expiring Pts Extend, Transfer, ...
+        usagePriority:
+          type: integer
+        usageDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              usageDetailId:
+                type: integer
+              reservationId:
+                type: integer
+                description: 0 when not tied to a reservation
+              daysUsed:
+                type: integer
+              pointValue:
+                type: integer
+              transactionDate:
+                type: string
+                format: date-time
+    TimeshareAccount:
+      type: object
+      properties:
+        accountType:
+          type: string
+          example: club
+        accountNumber:
+          type: integer
+          example: 0
+        homeResort:
+          type: string
+        contracts:
+          type: array
+          items:
+            type: object
+            properties:
+              contractNumber:
+                type: string
+                example: <contract-number>
+              contractID:
+                type: integer
+              ownerId:
+                type: integer
+              contractStatus:
+                type: string
+              siteID:
+                type: integer
+              resortSlug:
+                type: string
+              contractType:
+                type: string
+              frequency:
+                type: string
+        ownedUnits:
+          type: array
+          items:
+            type: object
+            properties:
+              contractID:
+                type: integer
+              unitNumber:
+                type: string
+              unitType:
+                type: string
+              pointValue:
+                type: integer
+              week:
+                type: integer
+              weekType:
+                type: string
+              checkinDay:
+                type: string
+              isLockOff:
+                type: boolean
+              hoa:
+                type: string
+              soldInventoryID:
+                type: integer
+              isSignature:
+                type: boolean
+              slug:
+                type: string
+        usageYears:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageYear'
+        pointsAvailable:
+          type: integer
+          description: Sum of pointsRemaining across all usage years including future years and bonus
+        daysAvailable:
+          type: integer
+        membershipTier:
+          type: string
+        isSignature:
+          type: boolean
+        isResidence:
+          type: boolean
+        isBonusTimeEligible:
+          type: boolean
+        hasBonusTime:
+          type: boolean
+    AccountCollection:
+      type: object
+      properties:
+        timeshareAccounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeshareAccount'
+        exchangeAccounts:
+          type: array
+          items:
+            type: object
+            properties:
+              accountNumber:
+                type: string
+              accountType:
+                type: string
+        partnerAccounts:
+          type: array
+          items:
+            type: object
+            properties:
+              accountNumber:
+                type: string
+              accountType:
+                type: string
+              tierLevel:
+                type: string
+    PointsAvailable:
+      type: object
+      properties:
+        pointsAvailable:
+          type: object
+          properties:
+            pointsAvailable:
+              type: integer
+              description: Current usable points
+              excluding bonus: null
+            pointsAvailableToBorrow:
+              type: integer
+            pointsAvailableToRent:
+              type: integer
+            expiringDate:
+              type: string
+              format: date
+            expiringPoints:
+              type: integer
+            bonusPoints:
+              type: object
+              properties:
+                totalPoints:
+                  type: integer
+                pointsBreakdown:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      points:
+                        type: integer
+                      expirationDate:
+                        type: string
+                        format: date
+            resortCredit:
+              type: object
+              properties:
+                memberNumber:
+                  type: integer
+                eliteResortCredit:
+                  type: number
+                standardResortCredit:
+                  type: number
+    Reservation:
+      type: object
+      properties:
+        resortImage:
+          type: object
+          properties:
+            url:
+              type: string
+        resortName:
+          type: string
+        resortSlug:
+          type: string
+        numberOfNights:
+          type: integer
+        confirmationNumber:
+          type: integer
+          example: 0
+        checkInDate:
+          $ref: '#/components/schemas/DateTimeParts'
+        checkInTime:
+          type: object
+        checkOutDate:
+          $ref: '#/components/schemas/DateTimeParts'
+        checkOutTime:
+          type: object
+        dateCreated:
+          $ref: '#/components/schemas/DateTimeParts'
+        address:
+          type: string
+        unitType:
+          type: array
+          items:
+            type: string
+        unitTypeDisplayName:
+          type: string
+        virtualRoomType:
+          type: string
+        tswReservationId:
+          type: integer
+        timeshareAccountNumber:
+          type: integer
+        accountType:
+          type: string
+        points:
+          type: integer
+        hasPointShield:
+          type: boolean
+        reservationSubType:
+          type: string
+        sfReservationId:
+          type: string
+        isSignature:
+          type: boolean
+        status:
+          type: string
+        isReservationInsured:
+          type: boolean
+        isResidence:
+          type: boolean
+    ReservationsPage:
+      type: object
+      properties:
+        pageNumber:
+          type: integer
+        pageSize:
+          type: integer
+        totalPages:
+          type: integer
+        totalRecordCount:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reservation'
+    Resort:
+      type: object
+      description: CMS resort object (many more display fields exist)
+      properties:
+        resortSlugs:
+          type: string
+          example: <resort-slug>
+        displayTitle:
+          type: string
+        title:
+          type: string
+        subResorts:
+          type: array
+          items:
+            type: string
+        propertyCode:
+          type: string
+        destination:
+          type: object
+          properties:
+            displayTitle:
+              type: string
+            destinationSlug:
+              type: string
+            region:
+              type: object
+              properties:
+                displayTitle:
+                  type: string
+        coordinates:
+          type: object
+          properties:
+            latitude:
+              type: number
+            longitude:
+              type: number
+    BookingRange:
+      type: object
+      properties:
+        startDate:
+          $ref: '#/components/schemas/YMD'
+        endDate:
+          $ref: '#/components/schemas/YMD'
+        minimumStay:
+          type: integer
+        maximumStay:
+          type: integer
+        checkoutIncrement:
+          type: integer
+    ReservationOption:
+      type: object
+      properties:
+        skipGeneralSearch:
+          type: boolean
+        displayTitle:
+          type: string
+        reservationType:
+          type: string
+          example: GlobalAccs
+        reservationSubType:
+          type: string
+          example: Open Access
+        startDate:
+          $ref: '#/components/schemas/YMD'
+        endDate:
+          $ref: '#/components/schemas/YMD'
+        bookingRange:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingRange'
+        resorts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Resort'
+    BookingWindow:
+      type: object
+      properties:
+        bookingWindows:
+          type: array
+          items:
+            type: object
+            properties:
+              reservationSubType:
+                type: string
+              displayTitle:
+                type: string
+              clubReservationOptions:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReservationOption'
+              homeAccessReservationOptions:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReservationOption'
+    AvailabilityRequest:
+      type: object
+      required:
+      - accountID
+      - sites
+      - reservationType
+      - reservationSubType
+      - startDate
+      - endDate
+      - lengthOfStay
+      - numberOfGuests
+      properties:
+        accountID:
+          type: string
+          example: <account-number>
+        sites:
+          type: string
+          description: URL-encoded JSON array of Site
+          example: '%5B%7B%22slug%22%3A%22%3Cresort-slug%3E%22%2C%22subResorts%22%3A%5B%5D%7D%5D'
+        reservationType:
+          type: string
+          example: GlobalAccs
+        reservationSubType:
+          type: string
+          example: Open Access
+        startDate:
+          type: string
+          description: JSON string of {year, month, day}
+          example: '{"year":2027,"month":3,"day":1}'
+        endDate:
+          type: string
+          description: JSON string of {year, month, day}
+        lengthOfStay:
+          type: integer
+          example: 3
+        numberOfGuests:
+          type: integer
+          example: 2
+        isADA:
+          type: boolean
+        isSearchSCRoomTypesOnly:
+          type: boolean
+    AvailabilityResponse:
+      type: object
+      properties:
+        availableDates:
+          type: array
+          items:
+            type: object
+            properties:
+              startDate:
+                $ref: '#/components/schemas/YMD'
+              endDate:
+                $ref: '#/components/schemas/YMD'
+              sites:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Site'
+    BookingResults:
+      type: object
+      properties:
+        pageProps:
+          type: object
+          properties:
+            accountBookingPageData:
+              type: object
+              properties:
+                type:
+                  type: string
+                  example: success
+                searchRangeStart:
+                  $ref: '#/components/schemas/YMD'
+                searchRangeEnd:
+                  $ref: '#/components/schemas/YMD'
+                hasMultipleResorts:
+                  type: boolean
+                data:
+                  type: object
+                  properties:
+                    sites:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Site'
+                    roomAvailabilities:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          accommodation:
+                            type: object
+                            properties:
+                              displayTitle:
+                                type: string
+                              accommodationSlug:
+                                type: string
+                              maximumOccupancy:
+                                type: integer
+                              resort:
+                                type: object
+                                properties:
+                                  displayTitle:
+                                    type: string
+                                  parentResortDisplayTitle:
+                                    type: string
+                                  resortSlugs:
+                                    type: string
+                          availableUnitTypes:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                unitTypeCode:
+                                  type: string
+                                displayTitle:
+                                  type: string
+                                numberAvailable:
+                                  type: integer
+                                occupancy:
+                                  type: integer
+                                reservationOptions:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      reservationType:
+                                        type: string
+                                      reservationSubType:
+                                        type: string
+                                      type:
+                                        type: string
+                                      displayTitle:
+                                        type: string
+                                      enabled:
+                                        type: boolean
+                                      points:
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            totalPointsRequired:
+                                              type: integer
+                                            additionalPointsRequired:
+                                              type: integer
+                                            pointsAvailable:
+                                              type: integer
+                                      pricing:
+                                        type: object
+                                        description: Cash fees, not points
+                                        properties:
+                                          price:
+                                            type: number
+                                          totalFee:
+                                            type: number
+                                          totalTax:
+                                            type: number
+                                          ratesAndFees:
+                                            type: array
+                                            items:
+                                              type: object
+                                              properties:
+                                                description:
+                                                  type: string
+                                                type:
+                                                  type: string
+                                                amount:
+                                                  type: number
+                                      consumedUsageDetails:
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            usageYear:
+                                              type: string
+                                            consumeType:
+                                              type: string
+                                            pointValue:
+                                              type: integer
+                                            isBorrowed:
+                                              type: boolean
+                                            isRented:
+                                              type: boolean
+                                            pointsRemaining:
+                                              type: integer
+                          roomEligibleFlags:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                eligibilityName:
+                                  type: string
+                                displayTitle:
+                                  type: string
+    PaymentLine:
+      type: object
+      properties:
+        accountNumber:
+          type: string
+        autoPay:
+          type: boolean
+        overdue:
+          type: boolean
+        paymentAmount:
+          type: number
+        paymentDueDate:
+          $ref: '#/components/schemas/YMD'
+        accountType:
+          type: string
+    Payments:
+      type: object
+      properties:
+        paymentHistory:
+          type: array
+          items:
+            type: object
+            properties:
+              amountPaid:
+                type: number
+              accountNumber:
+                type: string
+              date:
+                $ref: '#/components/schemas/YMD'
+              description:
+                type: string
+        upcomingPayments:
+          type: object
+          properties:
+            contracts:
+              type: array
+              items:
+                type: object
+                properties:
+                  timeshareAccountNumber:
+                    type: integer
+                  contractNumber:
+                    type: string
+                  title:
+                    type: string
+                  maintenance:
+                    $ref: '#/components/schemas/PaymentLine'
+                  mortgage:
+                    allOf:
+                    - $ref: '#/components/schemas/PaymentLine'
+                    - type: object
+                      properties:
+                        canRequestPayoff:
+                          type: boolean
+            clubDues:
+              type: array
+              items:
+                allOf:
+                - $ref: '#/components/schemas/PaymentLine'
+                - type: object
+                  properties:
+                    tier:
+                      type: string
+        nonzeroPaymentDates:
+          type: object
+          properties:
+            overdueDates:
+              type: array
+              items:
+                $ref: '#/components/schemas/YMD'
+            upcomingDueDates:
+              type: array
+              items:
+                $ref: '#/components/schemas/YMD'
+    UserProfile:
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: <first>
+        lastName:
+          type: string
+          example: <last>
+        emailAddress:
+          type: string
+          example: <email>
+        phoneNumber:
+          type: string
+          example: <phone>
+        streetAddress:
+          type: string
+          example: <street>
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        countryCode:
+          type: string
+        customer_number:
+          type: string
+        userID:
+          type: string
+security:
+- oktaUserCookie: []
+paths:
+  /api/v1/authn:
+    servers:
+    - url: https://orangelake.okta.com
+    post:
+      summary: Okta primary authentication (Sign-In Widget)
+      security: []
+      x-status: observed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - password
+              properties:
+                username:
+                  type: string
+                  example: <email>
+                password:
+                  type: string
+                  format: password
+                  example: <password>
+                options:
+                  type: object
+                  properties:
+                    warnBeforePasswordExpired:
+                      type: boolean
+                    multiOptionalFactorEnroll:
+                      type: boolean
+      responses:
+        '200':
+          description: status SUCCESS with a one-time sessionToken (about 5 minutes)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: SUCCESS
+                  sessionToken:
+                    type: string
+                    example: <session-token>
+                  expiresAt:
+                    type: string
+                    format: date-time
+                  _embedded:
+                    type: object
+      x-verified-live: true
+  /oauth2/{authServerId}/v1/authorize:
+    servers:
+    - url: https://orangelake.okta.com
+    get:
+      summary: OIDC implicit flow returning an access token via okta_post_message
+      security: []
+      x-status: observed
+      parameters:
+      - name: authServerId
+        in: path
+        required: true
+        schema:
+          type: string
+          example: aus26y4sx5AeQV2AN2p7
+      - name: client_id
+        in: query
+        required: true
+        schema:
+          type: string
+          example: 0oa8r2fghdkfEwVDf2p7
+      - name: nonce
+        in: query
+        schema:
+          type: string
+      - name: state
+        in: query
+        schema:
+          type: string
+      - name: prompt
+        in: query
+        schema:
+          type: string
+          example: none
+      - name: redirect_uri
+        in: query
+        schema:
+          type: string
+          example: https://www.holidayinnclub.com/login/callback
+      - name: response_mode
+        in: query
+        schema:
+          type: string
+          example: okta_post_message
+      - name: response_type
+        in: query
+        schema:
+          type: string
+          example: token
+      - name: sessionToken
+        in: query
+        schema:
+          type: string
+          example: <session-token>
+      - name: scope
+        in: query
+        schema:
+          type: string
+          example: openid email
+      responses:
+        '200':
+          description: HTML page that posts the token to the parent frame (body not saved in capture)
+      x-verified-live: true
+  /_next/data/{buildId}/account.json:
+    get:
+      summary: SSR data for /account, including accountCollection (contracts, owned units, usage-year ledger)
+      x-status: observed
+      x-mcp-tools:
+      - hicv_get_ownership
+      parameters:
+      - $ref: '#/components/parameters/buildId'
+      - $ref: '#/components/parameters/nextData'
+      responses:
+        '200':
+          description: Next.js page props
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pageProps:
+                    type: object
+                    properties:
+                      accountCollection:
+                        $ref: '#/components/schemas/AccountCollection'
+                      isAccountConnected:
+                        type: boolean
+        '404':
+          description: Stale buildId after a deploy; fall back to GET /account HTML __NEXT_DATA__ (inferred)
+      x-verified-live: true
+  /_next/data/{buildId}/account/booking.json:
+    get:
+      summary: SSR booking search results with unit types and points cost for one stay
+      x-status: observed
+      x-mcp-tools:
+      - hicv_get_points_cost
+      parameters:
+      - $ref: '#/components/parameters/buildId'
+      - $ref: '#/components/parameters/nextData'
+      - name: sites
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Double-URL-encoded JSON array of Site
+      - name: reservationType
+        in: query
+        schema:
+          type: string
+          example: GlobalAccs
+      - name: reservationSubType
+        in: query
+        schema:
+          type: string
+          example: Open Access
+      - name: searchRangeStart
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: Check-in
+      - name: searchRangeEnd
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: Check-out
+      - name: numberOfGuests
+        in: query
+        schema:
+          type: integer
+      - name: adults
+        in: query
+        schema:
+          type: integer
+      - name: children
+        in: query
+        schema:
+          type: integer
+      - name: isADA
+        in: query
+        schema:
+          type: boolean
+      - name: accountID
+        in: query
+        schema:
+          type: string
+      - name: ownerId
+        in: query
+        schema:
+          type: string
+      - name: contractNumber
+        in: query
+        schema:
+          type: string
+      - name: accountType
+        in: query
+        schema:
+          type: string
+          example: club
+      - name: contractType
+        in: query
+        schema:
+          type: string
+          example: GlobalAccess
+      - name: isSearchSCRoomTypesOnly
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Page props with accountBookingPageData
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResults'
+      x-verified-live: true
+  /api/account-points-available:
+    get:
+      summary: Points balance (current, borrow, rent, expiring, bonus)
+      x-status: observed
+      x-mcp-tools:
+      - hicv_get_points_balance
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      - name: accountId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: <account-number>
+      - name: detailedResponse
+        in: query
+        schema:
+          type: boolean
+          example: true
+      responses:
+        '200':
+          description: Points summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PointsAvailable'
+      x-verified-live: true
+  /api/booking-window:
+    get:
+      summary: Booking options and resort list for the owner
+      x-status: observed
+      x-mcp-tools:
+      - hicv_list_resorts
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      - name: accountID
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: accountType
+        in: query
+        schema:
+          type: string
+          example: club
+      - name: isMockingServiceCall
+        in: query
+        schema:
+          type: boolean
+          example: false
+      responses:
+        '200':
+          description: Booking windows with resorts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingWindow'
+      x-verified-live: true
+  /api/booking-availabilities-v1:
+    post:
+      summary: Available check-in dates for a resort, month range and length of stay
+      x-status: observed
+      x-mcp-tools:
+      - hicv_get_availability
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvailabilityRequest'
+      responses:
+        '200':
+          description: Available dates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailabilityResponse'
+      x-verified-live: true
+      description: ' sites is a URL-encoded JSON array of {slug, subResorts}; several resorts (portal limit 15) can be sent
+        in one request (verified live with three).'
+  /api/account-reservations-v2:
+    post:
+      summary: Reservations by status, paginated
+      x-status: observed
+      x-mcp-tools:
+      - hicv_list_upcoming_reservations
+      - hicv_list_recent_reservations
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: object
+                  properties:
+                    reservationStatuses:
+                      type: string
+                      example: inhouse,pending
+                      description: inhouse,pending for upcoming; complete for recent
+                    pageNumber:
+                      type: integer
+                      example: 1
+                    pageSize:
+                      type: integer
+                      example: 50
+      responses:
+        '200':
+          description: Page of reservations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationsPage'
+      x-verified-live: true
+  /api/reservation-counts:
+    get:
+      summary: Count of upcoming reservations
+      x-status: observed
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      responses:
+        '200':
+          description: Count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservationCount:
+                    type: integer
+                  earliestReservation:
+                    type: object
+      x-verified-live: true
+  /api/account-payments:
+    post:
+      summary: Payment history, upcoming maintenance fees, mortgage, club dues
+      x-status: observed
+      x-mcp-tools:
+      - hicv_get_payments
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: object
+                body:
+                  type: object
+                  properties:
+                    timeshareAccounts:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TimeshareAccount'
+      responses:
+        '200':
+          description: Payments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payments'
+      x-verified-live: true
+  /api/account-payment:
+    post:
+      summary: Same response as /api/account-payments; body query carries accountId
+      x-status: observed
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: object
+                  properties:
+                    accountId:
+                      type: integer
+                body:
+                  type: object
+                  properties:
+                    timeshareAccounts:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TimeshareAccount'
+      responses:
+        '200':
+          description: Payments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payments'
+  /api/account-timeshare-contracts:
+    post:
+      summary: Timeshare contracts, decorated; carries clubBenefits per usage year
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{"timeshareAccounts": accountCollection.timeshareAccounts}'
+      responses:
+        '200':
+          description: decoratedTimeshareContracts[], bookingAccountOptions[] (clubBenefits[], membershipTier), accountDetailsForPartner[],
+            ...
+  /api/account-exchange-and-partner:
+    post:
+      summary: Exchange and partner accounts
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{"accountCollection": pageProps.accountCollection}'
+      responses:
+        '200':
+          description: '{"exchangeAndPartnerAccounts": [{accountNumber, accountType, tierLevel}]}'
+  /api/user-profile:
+    get:
+      summary: Owner profile
+      x-status: observed
+      parameters:
+      - $ref: '#/components/parameters/clientUrl'
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+      x-verified-live: true
+  /api/delinquency-status:
+    get:
+      summary: Delinquency (past due) status
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      parameters:
+      - name: accountId
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Required; accountID (capital D) or no parameter returned 400.
+      responses:
+        '200':
+          description: '{"delinquency": [{accountId, isDelinquent}]}'
+        '400':
+          description: Missing or misnamed accountId
+  /account:
+    get:
+      summary: 'Account page (accountCollection: contracts, owned units, usage-year ledger)'
+      description: Server-rendered HTML whose <script id="__NEXT_DATA__"> holds props.pageProps, the same data as the matching
+        /_next/data/<buildId>/*.json route. Avoids depending on the buildId. Verified live from Node.
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      responses:
+        '200':
+          description: HTML page
+        '307':
+          description: Redirect to /login when the session is missing or invalid
+  /account/booking:
+    get:
+      summary: Booking results page (points cost per unit type for one stay)
+      description: Server-rendered HTML whose <script id="__NEXT_DATA__"> holds props.pageProps, the same data as the matching
+        /_next/data/<buildId>/*.json route. Avoids depending on the buildId. Verified live from Node. Read-only search; loading
+        it does not create a hold or booking. sites is a URL-encoded JSON array of {slug, subResorts}; several resorts (portal
+        limit 15) can be sent in one request (verified live with three).
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      responses:
+        '200':
+          description: HTML page
+        '307':
+          description: Redirect to /login when the session is missing or invalid
+      parameters:
+      - name: sites
+        in: query
+        schema:
+          type: string
+      - name: reservationType
+        in: query
+        schema:
+          type: string
+      - name: reservationSubType
+        in: query
+        schema:
+          type: string
+      - name: searchRangeStart
+        in: query
+        schema:
+          type: string
+      - name: searchRangeEnd
+        in: query
+        schema:
+          type: string
+      - name: numberOfGuests
+        in: query
+        schema:
+          type: string
+      - name: adults
+        in: query
+        schema:
+          type: string
+      - name: children
+        in: query
+        schema:
+          type: string
+      - name: isADA
+        in: query
+        schema:
+          type: string
+      - name: accountID
+        in: query
+        schema:
+          type: string
+      - name: ownerId
+        in: query
+        schema:
+          type: string
+      - name: contractNumber
+        in: query
+        schema:
+          type: string
+      - name: accountType
+        in: query
+        schema:
+          type: string
+      - name: contractType
+        in: query
+        schema:
+          type: string
+      - name: isSearchSCRoomTypesOnly
+        in: query
+        schema:
+          type: string
+  /api/account-ihg-transfer-point-summaries:
+    get:
+      summary: IHG points transfer summary (read-only)
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      parameters:
+      - name: accountID
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: '{"ihgTransferPointSummaries": {pointsEligibleToTransfer, minPointsToTransfer, pointsAvailableToBorrow,
+            isDelinquent, userInfo[]}}'
+  /api/user-messages:
+    get:
+      summary: Generic CMS messages (not owner messages)
+      x-status: observed
+      x-verified-live: true
+      security:
+      - oktaUserCookie: []
+      responses:
+        '200':
+          description: '{"userMessages": {...CMS text...}}'
+  /api/account-usage-years:
+    post:
+      summary: Deposit My Week action (WRITE - do not call)
+      description: 'Sent by the checkout "Yes, Deposit My Week" button. Body {usageYearId, usageYear: {endDate, usageType}}.
+        Not called.'
+      x-status: inferred
+      x-write: true
+      responses:
+        '200':
+          description: Unknown

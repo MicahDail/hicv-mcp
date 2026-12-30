@@ -1,0 +1,204 @@
+{
+ "pageNumber": 1,
+ "pageSize": 50,
+ "totalPages": 1,
+ "totalRecordCount": 3,
+ "results": [
+  {
+   "resortImage": {
+    "url": "https://example.com/resort.jpg"
+   },
+   "resortName": "Orange Lake Resort",
+   "resortSlug": "orange-lake-resort",
+   "numberOfNights": 3,
+   "confirmationNumber": 1001,
+   "checkInDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 3,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkInTime": {
+    "hours": 16,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 6,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "dateCreated": {
+    "year": 2025,
+    "month": 1,
+    "day": 6,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutTime": {
+    "hours": 10,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "address": "123 Example Resort Rd\nExample City, ST 00000",
+   "unitType": [
+    "2BD-NV"
+   ],
+   "tswReservationId": 1001,
+   "timeshareAccountNumber": 0,
+   "accountType": "club",
+   "points": 100,
+   "hasPointShield": true,
+   "reservationSubType": "Upgrade",
+   "sfReservationId": "ID-PLACEHOLDER",
+   "isSignature": false,
+   "status": "Complete",
+   "isReservationInsured": false,
+   "virtualRoomType": "2BD-NV",
+   "isResidence": false,
+   "unitTypeDisplayName": "2 Bedroom - North Village"
+  },
+  {
+   "resortImage": {
+    "url": "https://example.com/resort.jpg"
+   },
+   "resortName": "Orange Lake Resort",
+   "resortSlug": "orange-lake-resort",
+   "numberOfNights": 3,
+   "confirmationNumber": 1001,
+   "checkInDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 10,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkInTime": {
+    "hours": 16,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 13,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "dateCreated": {
+    "year": 2025,
+    "month": 1,
+    "day": 6,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutTime": {
+    "hours": 10,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "address": "123 Example Resort Rd\nExample City, ST 00000",
+   "unitType": [
+    "2BD-NV"
+   ],
+   "tswReservationId": 1001,
+   "timeshareAccountNumber": 0,
+   "accountType": "club",
+   "points": 100,
+   "hasPointShield": true,
+   "reservationSubType": "Upgrade",
+   "sfReservationId": "ID-PLACEHOLDER",
+   "isSignature": false,
+   "status": "Complete",
+   "isReservationInsured": false,
+   "virtualRoomType": "2BD-NV",
+   "isResidence": false,
+   "unitTypeDisplayName": "2 Bedroom - North Village"
+  },
+  {
+   "resortImage": {
+    "url": "https://example.com/resort.jpg",
+    "description": "Desert Club Resort"
+   },
+   "resortName": "Desert Club Resort",
+   "resortSlug": "desert-club",
+   "numberOfNights": 3,
+   "confirmationNumber": 1001,
+   "checkInDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 17,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkInTime": {
+    "hours": 16,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutDate": {
+    "year": 2025,
+    "month": 2,
+    "day": 20,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "dateCreated": {
+    "year": 2025,
+    "month": 1,
+    "day": 6,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "checkOutTime": {
+    "hours": 10,
+    "minutes": 0,
+    "seconds": 0,
+    "milliseconds": 0
+   },
+   "address": "123 Example Resort Rd\nExample City, ST 00000",
+   "unitType": [
+    "2BD-SC"
+   ],
+   "tswReservationId": 1001,
+   "timeshareAccountNumber": 0,
+   "accountType": "legacyFixed",
+   "points": 100,
+   "hasPointShield": true,
+   "reservationSubType": "Instant Access",
+   "sfReservationId": "ID-PLACEHOLDER",
+   "isSignature": false,
+   "status": "Complete",
+   "isReservationInsured": false,
+   "virtualRoomType": "2BD-SC",
+   "isResidence": false,
+   "unitTypeDisplayName": "2 Bedroom Signature Collection"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "pointsAvailable": {
+  "pointsAvailable": 100,
+  "pointsAvailableToBorrow": 100,
+  "pointsAvailableToRent": 100,
+  "expiringDate": "2025-12-31",
+  "expiringPoints": 0,
+  "bonusPoints": {
+   "totalPoints": 100,
+   "pointsBreakdown": [
+    {
+     "points": 100,
+     "expirationDate": "2025-11-30"
+    }
+   ]
+  },
+  "resortCredit": {
+   "memberNumber": 100,
+   "eliteResortCredit": 0,
+   "standardResortCredit": 0
+  }
+ }
+}

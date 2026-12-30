@@ -1,0 +1,247 @@
+{
+ "paymentHistory": [
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 12,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 11,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 10,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 9,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 8,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 7,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 6,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 5,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 4,
+    "day": 10
+   },
+   "description": "Mortgage: Holiday Inn Club Vacations Incorporated Trust"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 3,
+    "day": 10
+   },
+   "description": "Club"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 2,
+    "day": 10
+   },
+   "description": "Maintenance: Orange Lake Resort"
+  },
+  {
+   "amountPaid": 100,
+   "accountNumber": "ID-PLACEHOLDER",
+   "date": {
+    "year": 2025,
+    "month": 1,
+    "day": 10
+   },
+   "description": "Maintenance: Holiday Inn Club Vacations Incorporated Trust"
+  }
+ ],
+ "upcomingPayments": {
+  "contracts": [
+   {
+    "timeshareAccountNumber": 1001,
+    "contractNumber": "ID-PLACEHOLDER",
+    "maintenance": {
+     "accountNumber": "ID-PLACEHOLDER",
+     "autoPay": false,
+     "overdue": false,
+     "paymentAmount": 100,
+     "paymentDueDate": {
+      "year": 2025,
+      "month": 6,
+      "day": 10
+     },
+     "accountType": "Maintenance"
+    },
+    "title": "Orange Lake Resort",
+    "resortImage": {
+     "url": "https://example.com/resort.jpg"
+    }
+   },
+   {
+    "timeshareAccountNumber": 1001,
+    "contractNumber": "ID-PLACEHOLDER",
+    "maintenance": {
+     "accountNumber": "ID-PLACEHOLDER",
+     "autoPay": false,
+     "overdue": false,
+     "paymentAmount": 100,
+     "paymentDueDate": {
+      "year": 2025,
+      "month": 6,
+      "day": 10
+     },
+     "accountType": "Maintenance"
+    },
+    "title": "Holiday Inn Club Vacations Incorporated Trust",
+    "resortImage": {
+     "url": "https://example.com/resort.jpg",
+     "description": "View of lazy river and The Exchange at night in River Island at Orange Lake Resort near Orlando, Florida"
+    }
+   },
+   {
+    "timeshareAccountNumber": 1001,
+    "contractNumber": "ID-PLACEHOLDER",
+    "maintenance": {
+     "accountNumber": "ID-PLACEHOLDER",
+     "autoPay": false,
+     "overdue": false,
+     "paymentAmount": 100,
+     "paymentDueDate": {
+      "year": 2025,
+      "month": 6,
+      "day": 10
+     },
+     "accountType": "Maintenance"
+    },
+    "mortgage": {
+     "accountNumber": "ID-PLACEHOLDER",
+     "autoPay": true,
+     "overdue": false,
+     "paymentAmount": 100,
+     "paymentDueDate": {
+      "year": 2025,
+      "month": 6,
+      "day": 10
+     },
+     "accountType": "Mortgage",
+     "canRequestPayoff": false
+    },
+    "title": "Holiday Inn Club Vacations Incorporated Trust",
+    "resortImage": {
+     "url": "https://example.com/resort.jpg",
+     "description": "View of lazy river and The Exchange at night in River Island at Orange Lake Resort near Orlando, Florida"
+    }
+   }
+  ],
+  "clubDues": [
+   {
+    "accountNumber": "ID-PLACEHOLDER",
+    "autoPay": false,
+    "overdue": false,
+    "paymentAmount": 100,
+    "paymentDueDate": {
+     "year": 2025,
+     "month": 6,
+     "day": 10
+    },
+    "tier": ""
+   }
+  ]
+ },
+ "nonzeroPaymentDates": {
+  "overdueDates": [],
+  "upcomingDueDates": [
+   {
+    "year": 2025,
+    "month": 6,
+    "day": 10
+   },
+   {
+    "year": 2025,
+    "month": 7,
+    "day": 10
+   },
+   {
+    "year": 2025,
+    "month": 8,
+    "day": 10
+   },
+   {
+    "year": 2025,
+    "month": 9,
+    "day": 10
+   },
+   {
+    "year": 2025,
+    "month": 10,
+    "day": 10
+   }
+  ]
+ }
+}

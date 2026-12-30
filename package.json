@@ -1,0 +1,62 @@
+{
+  "name": "hicv-mcp",
+  "version": "0.2.1",
+  "description": "Unofficial read-only MCP server for the Holiday Inn Club Vacations (HICV) owner portal",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "hicv-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "docs",
+    "LICENSE",
+    ".env.example"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "test:coverage": "npm run build && vitest run --coverage",
+    "test:live": "npm run build && node scripts/test-live.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hicv",
+    "holiday-inn-club-vacations",
+    "timeshare",
+    "owner-portal"
+  ],
+  "author": "Micah Dail",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MicahDail/hicv-mcp.git"
+  },
+  "homepage": "https://github.com/MicahDail/hicv-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/MicahDail/hicv-mcp/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

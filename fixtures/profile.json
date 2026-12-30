@@ -1,0 +1,11 @@
+{
+ "userID": "ID-PLACEHOLDER",
+ "emailAddress": "owner@example.com",
+ "firstName": "Test",
+ "lastName": "Owner",
+ "phoneNumber": "555-0100",
+ "city": "Exampletown",
+ "state": "TX",
+ "zipCode": "00000",
+ "countryCode": "US"
+}

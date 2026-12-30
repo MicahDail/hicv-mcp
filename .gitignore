@@ -1,0 +1,30 @@
+# Recorded traffic, raw responses and probe output - never commit
+capture/
+work/
+*.har
+
+# Secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+*.tgz
+
+# Local caches (session)
+.cache/
+*cache*.json
+session.json
+
+# Scratch
+.probe/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+coverage/
